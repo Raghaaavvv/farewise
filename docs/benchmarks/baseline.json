@@ -1,0 +1,1521 @@
+{
+  "environment": {
+    "recordedAt": "2026-10-21T08:20:40.251184+00:00",
+    "dockerVersion": "29.8.2",
+    "dockerCPUs": 8,
+    "dockerMemoryBytes": 4106604544,
+    "architecture": "aarch64",
+    "sourceCommit": "fe0a9d48b7aedcd5f0ed1082efb8eaa1be237dda",
+    "sourceHasUncommittedChanges": true,
+    "images": {
+      "farewise-api:local": "sha256:1ad68ac1f38d438bedb20b28aa294f5ad21b8c39352624766da1537bcce8c1f8",
+      "farewise-web:local": "sha256:1d042c89a1c27abc810c837c632a7e14d5a1d944f95082ff6d9ae66494e60f8b",
+      "farewise-upstream:local": "sha256:96fdba838c91bb8267bd87a39f8d9913660e45df4fcd39fefc3e8e075ae9f678"
+    },
+    "limits": {
+      "apiCPU": 1,
+      "webCPU": 1,
+      "dbCPU": 1,
+      "upstreamCPU": 1,
+      "k6CPU": 2
+    },
+    "fixtures": {
+      "ltaLinks": 2001,
+      "areaPolygons": 2,
+      "screenshotBytes": 98658
+    },
+    "routingDelayMs": 50,
+    "geminiDelayMs": 800,
+    "slo": {
+      "usableRateMinimum": 0.99,
+      "httpErrorRateMaximum": 0.01,
+      "p95MaximumMs": 2000
+    },
+    "notes": [
+      "Closed-loop clients; 250ms retry delay after screenshot admission rejection.",
+      "No real upstream API or observation data; internal-only Docker network.",
+      "Search embeddings and full-size URA/LTA datasets are excluded from these workload baselines.",
+      "Approximate cached comparisons isolate the fast path; routed tests retain the OneMap limiter."
+    ]
+  },
+  "runs": [
+    {
+      "routing": "approximate",
+      "workload": "comparison-cached",
+      "clients": 1,
+      "requests": 24670,
+      "requestRate": 1608.3063893292367,
+      "usefulRate": 1608.3063893292367,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 0.6703602999999999,
+      "successfulP95Ms": 0.6703602999999999,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 31.54,
+          "memory": "9.863MiB",
+          "memoryPercent": 1.93
+        },
+        "db": {
+          "cpuPercent": 1.48,
+          "memory": "59.91MiB",
+          "memoryPercent": 11.7
+        },
+        "redis": {
+          "cpuPercent": 0.12,
+          "memory": "12.94MiB",
+          "memoryPercent": 10.11
+        },
+        "upstream": {
+          "cpuPercent": 1.02,
+          "memory": "16.78MiB",
+          "memoryPercent": 13.11
+        },
+        "web": {
+          "cpuPercent": 64.24,
+          "memory": "58.19MiB",
+          "memoryPercent": 11.36
+        },
+        "k6": {
+          "cpuPercent": 45.13,
+          "memory": "20.59MiB",
+          "memoryPercent": 8.04
+        }
+      },
+      "upstream": {}
+    },
+    {
+      "routing": "approximate",
+      "workload": "comparison-cached",
+      "clients": 2,
+      "requests": 42953,
+      "requestRate": 2803.185208376375,
+      "usefulRate": 2803.185208376375,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 0.9003835999999994,
+      "successfulP95Ms": 0.9003835999999994,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 51.37,
+          "memory": "9.531MiB",
+          "memoryPercent": 1.86
+        },
+        "db": {
+          "cpuPercent": 1.51,
+          "memory": "59.91MiB",
+          "memoryPercent": 11.7
+        },
+        "redis": {
+          "cpuPercent": 0.13,
+          "memory": "12.95MiB",
+          "memoryPercent": 10.12
+        },
+        "upstream": {
+          "cpuPercent": 0,
+          "memory": "16.09MiB",
+          "memoryPercent": 12.57
+        },
+        "web": {
+          "cpuPercent": 89.91,
+          "memory": "59.57MiB",
+          "memoryPercent": 11.63
+        },
+        "k6": {
+          "cpuPercent": 77.81,
+          "memory": "23.79MiB",
+          "memoryPercent": 9.29
+        }
+      },
+      "upstream": {}
+    },
+    {
+      "routing": "approximate",
+      "workload": "comparison-cached",
+      "clients": 5,
+      "requests": 55907,
+      "requestRate": 3645.8931635260064,
+      "usefulRate": 3645.8931635260064,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 1.8975375999999982,
+      "successfulP95Ms": 1.8975375999999982,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 69.78,
+          "memory": "8.992MiB",
+          "memoryPercent": 1.76
+        },
+        "db": {
+          "cpuPercent": 1.64,
+          "memory": "63.55MiB",
+          "memoryPercent": 12.41
+        },
+        "redis": {
+          "cpuPercent": 1.5,
+          "memory": "13.12MiB",
+          "memoryPercent": 10.25
+        },
+        "upstream": {
+          "cpuPercent": 0,
+          "memory": "16.82MiB",
+          "memoryPercent": 13.14
+        },
+        "web": {
+          "cpuPercent": 106.3,
+          "memory": "57.08MiB",
+          "memoryPercent": 11.15
+        },
+        "k6": {
+          "cpuPercent": 101.92,
+          "memory": "30.55MiB",
+          "memoryPercent": 11.94
+        }
+      },
+      "upstream": {}
+    },
+    {
+      "routing": "approximate",
+      "workload": "comparison-cached",
+      "clients": 20,
+      "requests": 56141,
+      "requestRate": 3663.284130417452,
+      "usefulRate": 3663.284130417452,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 10.670333,
+      "successfulP95Ms": 10.670333,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 69.8,
+          "memory": "9.703MiB",
+          "memoryPercent": 1.9
+        },
+        "db": {
+          "cpuPercent": 1.59,
+          "memory": "59.38MiB",
+          "memoryPercent": 11.6
+        },
+        "redis": {
+          "cpuPercent": 0.19,
+          "memory": "13.57MiB",
+          "memoryPercent": 10.6
+        },
+        "upstream": {
+          "cpuPercent": 0,
+          "memory": "16.26MiB",
+          "memoryPercent": 12.7
+        },
+        "web": {
+          "cpuPercent": 104.53,
+          "memory": "58.61MiB",
+          "memoryPercent": 11.45
+        },
+        "k6": {
+          "cpuPercent": 100.39,
+          "memory": "32.77MiB",
+          "memoryPercent": 12.8
+        }
+      },
+      "upstream": {}
+    },
+    {
+      "routing": "approximate",
+      "workload": "comparison-cached",
+      "clients": 50,
+      "requests": 50361,
+      "requestRate": 3281.818407595412,
+      "usefulRate": 3281.818407595412,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 47.048958,
+      "successfulP95Ms": 47.048958,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 66.37,
+          "memory": "10.75MiB",
+          "memoryPercent": 2.1
+        },
+        "db": {
+          "cpuPercent": 2.25,
+          "memory": "59.75MiB",
+          "memoryPercent": 11.67
+        },
+        "redis": {
+          "cpuPercent": 1.57,
+          "memory": "12.97MiB",
+          "memoryPercent": 10.13
+        },
+        "upstream": {
+          "cpuPercent": 1.14,
+          "memory": "17.08MiB",
+          "memoryPercent": 13.35
+        },
+        "web": {
+          "cpuPercent": 105.8,
+          "memory": "72.78MiB",
+          "memoryPercent": 14.22
+        },
+        "k6": {
+          "cpuPercent": 92.85,
+          "memory": "51.43MiB",
+          "memoryPercent": 20.09
+        }
+      },
+      "upstream": {}
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-cached",
+      "clients": 1,
+      "requests": 31,
+      "requestRate": 1.9755008693029075,
+      "usefulRate": 1.9755008693029075,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 517.026313,
+      "successfulP95Ms": 517.026313,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 2.78,
+          "memory": "11.16MiB",
+          "memoryPercent": 2.18
+        },
+        "db": {
+          "cpuPercent": 3.19,
+          "memory": "59.42MiB",
+          "memoryPercent": 11.61
+        },
+        "redis": {
+          "cpuPercent": 2.66,
+          "memory": "12.52MiB",
+          "memoryPercent": 9.78
+        },
+        "upstream": {
+          "cpuPercent": 2.41,
+          "memory": "16.55MiB",
+          "memoryPercent": 12.93
+        },
+        "web": {
+          "cpuPercent": 11.03,
+          "memory": "51.09MiB",
+          "memoryPercent": 9.98
+        },
+        "k6": {
+          "cpuPercent": 2.67,
+          "memory": "11.12MiB",
+          "memoryPercent": 4.34
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 32,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 32
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-cached",
+      "clients": 2,
+      "requests": 32,
+      "requestRate": 1.9762304549149827,
+      "usefulRate": 1.9762304549149827,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 1727.8785027499994,
+      "successfulP95Ms": 1727.8785027499994,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 3.35,
+          "memory": "13.92MiB",
+          "memoryPercent": 2.72
+        },
+        "db": {
+          "cpuPercent": 4.15,
+          "memory": "59.56MiB",
+          "memoryPercent": 11.63
+        },
+        "redis": {
+          "cpuPercent": 0.46,
+          "memory": "12.16MiB",
+          "memoryPercent": 9.5
+        },
+        "upstream": {
+          "cpuPercent": 0.38,
+          "memory": "16.43MiB",
+          "memoryPercent": 12.84
+        },
+        "web": {
+          "cpuPercent": 8.83,
+          "memory": "50.66MiB",
+          "memoryPercent": 9.89
+        },
+        "k6": {
+          "cpuPercent": 3.47,
+          "memory": "11.63MiB",
+          "memoryPercent": 4.54
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 33,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 33
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-cached",
+      "clients": 5,
+      "requests": 36,
+      "requestRate": 2.0369340663421855,
+      "usefulRate": 1.7540265571279932,
+      "usableFraction": 0.8611111111111112,
+      "httpErrorFraction": 0.1388888888888889,
+      "p95Ms": 3010.1009492499998,
+      "successfulP95Ms": 2546.4186055,
+      "admissionRejections": 0,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 3.59,
+          "memory": "11.37MiB",
+          "memoryPercent": 2.22
+        },
+        "db": {
+          "cpuPercent": 2.33,
+          "memory": "62.37MiB",
+          "memoryPercent": 12.18
+        },
+        "redis": {
+          "cpuPercent": 2.32,
+          "memory": "12.4MiB",
+          "memoryPercent": 9.69
+        },
+        "upstream": {
+          "cpuPercent": 1.1,
+          "memory": "19.95MiB",
+          "memoryPercent": 15.59
+        },
+        "web": {
+          "cpuPercent": 7.86,
+          "memory": "51.03MiB",
+          "memoryPercent": 9.97
+        },
+        "k6": {
+          "cpuPercent": 1.14,
+          "memory": "12.25MiB",
+          "memoryPercent": 4.79
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 36,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 33,
+            "499": 3
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-cached",
+      "clients": 20,
+      "requests": 109,
+      "requestRate": 6.160418950632692,
+      "usefulRate": 1.0738344959818453,
+      "usableFraction": 0.1743119266055046,
+      "httpErrorFraction": 0.8256880733944955,
+      "p95Ms": 3023.2048594,
+      "successfulP95Ms": 2735.8203802,
+      "admissionRejections": 0,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 3.14,
+          "memory": "11.73MiB",
+          "memoryPercent": 2.29
+        },
+        "db": {
+          "cpuPercent": 5.03,
+          "memory": "59.85MiB",
+          "memoryPercent": 11.69
+        },
+        "redis": {
+          "cpuPercent": 2.81,
+          "memory": "15.89MiB",
+          "memoryPercent": 12.42
+        },
+        "upstream": {
+          "cpuPercent": 2.57,
+          "memory": "20.39MiB",
+          "memoryPercent": 15.93
+        },
+        "web": {
+          "cpuPercent": 7.32,
+          "memory": "51.38MiB",
+          "memoryPercent": 10.03
+        },
+        "k6": {
+          "cpuPercent": 2.22,
+          "memory": "18.09MiB",
+          "memoryPercent": 7.07
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 36,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 22,
+            "499": 14
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-cached",
+      "clients": 50,
+      "requests": 260,
+      "requestRate": 14.671304923577944,
+      "usefulRate": 1.354274300637964,
+      "usableFraction": 0.09230769230769231,
+      "httpErrorFraction": 0.9076923076923077,
+      "p95Ms": 3059.5923270000003,
+      "successfulP95Ms": 2695.16307865,
+      "admissionRejections": 0,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 4.89,
+          "memory": "14.61MiB",
+          "memoryPercent": 2.85
+        },
+        "db": {
+          "cpuPercent": 2.85,
+          "memory": "59.56MiB",
+          "memoryPercent": 11.63
+        },
+        "redis": {
+          "cpuPercent": 1.97,
+          "memory": "12.11MiB",
+          "memoryPercent": 9.46
+        },
+        "upstream": {
+          "cpuPercent": 0.32,
+          "memory": "16.78MiB",
+          "memoryPercent": 13.11
+        },
+        "web": {
+          "cpuPercent": 8.48,
+          "memory": "53.2MiB",
+          "memoryPercent": 10.39
+        },
+        "k6": {
+          "cpuPercent": 1.6,
+          "memory": "26.32MiB",
+          "memoryPercent": 10.28
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 35,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 25,
+            "499": 10
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-fresh",
+      "clients": 1,
+      "requests": 30,
+      "requestRate": 1.9415719892346321,
+      "usefulRate": 1.9415719892346321,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 512.13437135,
+      "successfulP95Ms": 512.13437135,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 4.16,
+          "memory": "14.28MiB",
+          "memoryPercent": 2.79
+        },
+        "db": {
+          "cpuPercent": 2.81,
+          "memory": "59.71MiB",
+          "memoryPercent": 11.66
+        },
+        "redis": {
+          "cpuPercent": 0.81,
+          "memory": "12.42MiB",
+          "memoryPercent": 9.7
+        },
+        "upstream": {
+          "cpuPercent": 0.33,
+          "memory": "16.69MiB",
+          "memoryPercent": 13.04
+        },
+        "web": {
+          "cpuPercent": 6.61,
+          "memory": "52.85MiB",
+          "memoryPercent": 10.32
+        },
+        "k6": {
+          "cpuPercent": 2.22,
+          "memory": "12.32MiB",
+          "memoryPercent": 4.81
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 31,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 31
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-fresh",
+      "clients": 2,
+      "requests": 31,
+      "requestRate": 1.938899093226211,
+      "usefulRate": 1.938899093226211,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 1267.3981044999994,
+      "successfulP95Ms": 1267.3981044999994,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 5.58,
+          "memory": "11.9MiB",
+          "memoryPercent": 2.32
+        },
+        "db": {
+          "cpuPercent": 3.56,
+          "memory": "59.61MiB",
+          "memoryPercent": 11.64
+        },
+        "redis": {
+          "cpuPercent": 2.94,
+          "memory": "12.8MiB",
+          "memoryPercent": 10.0
+        },
+        "upstream": {
+          "cpuPercent": 2.67,
+          "memory": "16.93MiB",
+          "memoryPercent": 13.23
+        },
+        "web": {
+          "cpuPercent": 1.29,
+          "memory": "53.15MiB",
+          "memoryPercent": 10.38
+        },
+        "k6": {
+          "cpuPercent": 1.34,
+          "memory": "13.43MiB",
+          "memoryPercent": 5.24
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 32,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 32
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-fresh",
+      "clients": 5,
+      "requests": 35,
+      "requestRate": 1.9955021845996206,
+      "usefulRate": 1.938487836468203,
+      "usableFraction": 0.9714285714285714,
+      "httpErrorFraction": 0.02857142857142857,
+      "p95Ms": 3038.9758018,
+      "successfulP95Ms": 3038.9836851,
+      "admissionRejections": 0,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 6.03,
+          "memory": "9.148MiB",
+          "memoryPercent": 1.79
+        },
+        "db": {
+          "cpuPercent": 1.75,
+          "memory": "61.2MiB",
+          "memoryPercent": 11.95
+        },
+        "redis": {
+          "cpuPercent": 2.82,
+          "memory": "12.74MiB",
+          "memoryPercent": 9.95
+        },
+        "upstream": {
+          "cpuPercent": 2.85,
+          "memory": "17.82MiB",
+          "memoryPercent": 13.93
+        },
+        "web": {
+          "cpuPercent": 0.94,
+          "memory": "53.7MiB",
+          "memoryPercent": 10.49
+        },
+        "k6": {
+          "cpuPercent": 2.03,
+          "memory": "14.25MiB",
+          "memoryPercent": 5.56
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 35,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 35
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-fresh",
+      "clients": 20,
+      "requests": 108,
+      "requestRate": 5.990083252780515,
+      "usefulRate": 1.9412306837714632,
+      "usableFraction": 0.32407407407407407,
+      "httpErrorFraction": 0.6759259259259259,
+      "p95Ms": 3035.8258577,
+      "successfulP95Ms": 3047.6174349,
+      "admissionRejections": 0,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 4.62,
+          "memory": "10.82MiB",
+          "memoryPercent": 2.11
+        },
+        "db": {
+          "cpuPercent": 2.85,
+          "memory": "59.84MiB",
+          "memoryPercent": 11.69
+        },
+        "redis": {
+          "cpuPercent": 0.63,
+          "memory": "12.64MiB",
+          "memoryPercent": 9.87
+        },
+        "upstream": {
+          "cpuPercent": 0.32,
+          "memory": "17.09MiB",
+          "memoryPercent": 13.35
+        },
+        "web": {
+          "cpuPercent": 1.29,
+          "memory": "53.43MiB",
+          "memoryPercent": 10.44
+        },
+        "k6": {
+          "cpuPercent": 2.18,
+          "memory": "16.96MiB",
+          "memoryPercent": 6.63
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 36,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 36
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "comparison-fresh",
+      "clients": 50,
+      "requests": 259,
+      "requestRate": 14.40956672200459,
+      "usefulRate": 1.9472387462168363,
+      "usableFraction": 0.13513513513513514,
+      "httpErrorFraction": 0.8648648648648649,
+      "p95Ms": 3045.1265384999997,
+      "successfulP95Ms": 3035.8174645999998,
+      "admissionRejections": 0,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 4.83,
+          "memory": "16.29MiB",
+          "memoryPercent": 3.18
+        },
+        "db": {
+          "cpuPercent": 5.03,
+          "memory": "60.16MiB",
+          "memoryPercent": 11.75
+        },
+        "redis": {
+          "cpuPercent": 2.79,
+          "memory": "12.88MiB",
+          "memoryPercent": 10.06
+        },
+        "upstream": {
+          "cpuPercent": 0.36,
+          "memory": "17.36MiB",
+          "memoryPercent": 13.56
+        },
+        "web": {
+          "cpuPercent": 5.39,
+          "memory": "56.68MiB",
+          "memoryPercent": 11.07
+        },
+        "k6": {
+          "cpuPercent": 3.34,
+          "memory": "25.57MiB",
+          "memoryPercent": 9.99
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 36,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 36
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "observation-write",
+      "clients": 1,
+      "requests": 9057,
+      "requestRate": 588.6019730500808,
+      "usefulRate": 588.6019730500808,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 1.8819413999999999,
+      "successfulP95Ms": 1.8819413999999999,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 35.62,
+          "memory": "11.56MiB",
+          "memoryPercent": 2.26
+        },
+        "db": {
+          "cpuPercent": 32.83,
+          "memory": "75.23MiB",
+          "memoryPercent": 14.69
+        },
+        "redis": {
+          "cpuPercent": 0.13,
+          "memory": "13.01MiB",
+          "memoryPercent": 10.17
+        },
+        "upstream": {
+          "cpuPercent": 0,
+          "memory": "17.99MiB",
+          "memoryPercent": 14.06
+        },
+        "web": {
+          "cpuPercent": 22.21,
+          "memory": "61.55MiB",
+          "memoryPercent": 12.02
+        },
+        "k6": {
+          "cpuPercent": 22.4,
+          "memory": "17.32MiB",
+          "memoryPercent": 6.76
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "observation-write",
+      "clients": 2,
+      "requests": 16398,
+      "requestRate": 1065.1098860872253,
+      "usefulRate": 1065.1098860872253,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 2.0737267499999996,
+      "successfulP95Ms": 2.0737267499999996,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 59.02,
+          "memory": "12.82MiB",
+          "memoryPercent": 2.5
+        },
+        "db": {
+          "cpuPercent": 62.98,
+          "memory": "106.5MiB",
+          "memoryPercent": 20.8
+        },
+        "redis": {
+          "cpuPercent": 1.23,
+          "memory": "12.83MiB",
+          "memoryPercent": 10.02
+        },
+        "upstream": {
+          "cpuPercent": 1.07,
+          "memory": "18.59MiB",
+          "memoryPercent": 14.53
+        },
+        "web": {
+          "cpuPercent": 44.03,
+          "memory": "61.91MiB",
+          "memoryPercent": 12.09
+        },
+        "k6": {
+          "cpuPercent": 40.88,
+          "memory": "20.89MiB",
+          "memoryPercent": 8.16
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "observation-write",
+      "clients": 5,
+      "requests": 20008,
+      "requestRate": 1300.0908417162684,
+      "usefulRate": 1300.0908417162684,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 5.378708449999986,
+      "successfulP95Ms": 5.378708449999986,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 84.46,
+          "memory": "11.91MiB",
+          "memoryPercent": 2.33
+        },
+        "db": {
+          "cpuPercent": 106.89,
+          "memory": "147.5MiB",
+          "memoryPercent": 28.8
+        },
+        "redis": {
+          "cpuPercent": 0.18,
+          "memory": "12.71MiB",
+          "memoryPercent": 9.93
+        },
+        "upstream": {
+          "cpuPercent": 0.01,
+          "memory": "17.99MiB",
+          "memoryPercent": 14.06
+        },
+        "web": {
+          "cpuPercent": 56.38,
+          "memory": "62.21MiB",
+          "memoryPercent": 12.15
+        },
+        "k6": {
+          "cpuPercent": 59.31,
+          "memory": "20.14MiB",
+          "memoryPercent": 7.87
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "observation-write",
+      "clients": 20,
+      "requests": 18217,
+      "requestRate": 1183.0920380049397,
+      "usefulRate": 1183.0920380049397,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 45.947375199999996,
+      "successfulP95Ms": 45.947375199999996,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 82.74,
+          "memory": "12.49MiB",
+          "memoryPercent": 2.44
+        },
+        "db": {
+          "cpuPercent": 108.28,
+          "memory": "181MiB",
+          "memoryPercent": 35.35
+        },
+        "redis": {
+          "cpuPercent": 1.57,
+          "memory": "12.68MiB",
+          "memoryPercent": 9.91
+        },
+        "upstream": {
+          "cpuPercent": 1.58,
+          "memory": "18.78MiB",
+          "memoryPercent": 14.67
+        },
+        "web": {
+          "cpuPercent": 63.86,
+          "memory": "62.52MiB",
+          "memoryPercent": 12.21
+        },
+        "k6": {
+          "cpuPercent": 58.51,
+          "memory": "24.94MiB",
+          "memoryPercent": 9.74
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "observation-write",
+      "clients": 50,
+      "requests": 17490,
+      "requestRate": 1132.0047032878329,
+      "usefulRate": 1132.0047032878329,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 72.4379837,
+      "successfulP95Ms": 72.4379837,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 83.12,
+          "memory": "15.12MiB",
+          "memoryPercent": 2.95
+        },
+        "db": {
+          "cpuPercent": 104.95,
+          "memory": "194.3MiB",
+          "memoryPercent": 37.95
+        },
+        "redis": {
+          "cpuPercent": 0.19,
+          "memory": "13.23MiB",
+          "memoryPercent": 10.33
+        },
+        "upstream": {
+          "cpuPercent": 0,
+          "memory": "18.09MiB",
+          "memoryPercent": 14.13
+        },
+        "web": {
+          "cpuPercent": 73.27,
+          "memory": "62.45MiB",
+          "memoryPercent": 12.2
+        },
+        "k6": {
+          "cpuPercent": 62.34,
+          "memory": "40.39MiB",
+          "memoryPercent": 15.78
+        }
+      },
+      "upstream": {
+        "route": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "screenshots",
+      "clients": 1,
+      "requests": 12,
+      "requestRate": 0.7384115779431413,
+      "usefulRate": 0.7384115779431413,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 1367.65888155,
+      "successfulP95Ms": 1367.65888155,
+      "admissionRejections": 0,
+      "sloPassed": true,
+      "resources": {
+        "api": {
+          "cpuPercent": 1.22,
+          "memory": "8.461MiB",
+          "memoryPercent": 1.65
+        },
+        "db": {
+          "cpuPercent": 2.36,
+          "memory": "59.7MiB",
+          "memoryPercent": 11.66
+        },
+        "redis": {
+          "cpuPercent": 2.96,
+          "memory": "12.75MiB",
+          "memoryPercent": 9.96
+        },
+        "upstream": {
+          "cpuPercent": 2.82,
+          "memory": "18.81MiB",
+          "memoryPercent": 14.7
+        },
+        "web": {
+          "cpuPercent": 6.34,
+          "memory": "62.18MiB",
+          "memoryPercent": 12.15
+        },
+        "k6": {
+          "cpuPercent": 1.81,
+          "memory": "13.43MiB",
+          "memoryPercent": 5.25
+        }
+      },
+      "upstream": {
+        "gemini": {
+          "requests": 12,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 12
+          }
+        },
+        "search": {
+          "requests": 24,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 24
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "screenshots",
+      "clients": 2,
+      "requests": 16,
+      "requestRate": 0.9770251944202097,
+      "usefulRate": 0.9770251944202097,
+      "usableFraction": 1,
+      "httpErrorFraction": 0,
+      "p95Ms": 2521.9105327499997,
+      "successfulP95Ms": 2521.9105327499997,
+      "admissionRejections": 0,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 2.47,
+          "memory": "10.83MiB",
+          "memoryPercent": 2.11
+        },
+        "db": {
+          "cpuPercent": 2.93,
+          "memory": "59.73MiB",
+          "memoryPercent": 11.67
+        },
+        "redis": {
+          "cpuPercent": 0.42,
+          "memory": "12.65MiB",
+          "memoryPercent": 9.88
+        },
+        "upstream": {
+          "cpuPercent": 0.5,
+          "memory": "19.04MiB",
+          "memoryPercent": 14.88
+        },
+        "web": {
+          "cpuPercent": 7.36,
+          "memory": "63.16MiB",
+          "memoryPercent": 12.34
+        },
+        "k6": {
+          "cpuPercent": 2.1,
+          "memory": "13.25MiB",
+          "memoryPercent": 5.18
+        }
+      },
+      "upstream": {
+        "gemini": {
+          "requests": 16,
+          "active": 0,
+          "maximumActive": 2,
+          "statuses": {
+            "200": 16
+          }
+        },
+        "search": {
+          "requests": 32,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 32
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "screenshots",
+      "clients": 5,
+      "requests": 76,
+      "requestRate": 4.343799838517789,
+      "usefulRate": 0.9716394375631897,
+      "usableFraction": 0.2236842105263158,
+      "httpErrorFraction": 0.7763157894736842,
+      "p95Ms": 4421.30239825,
+      "successfulP95Ms": 4639.5877104,
+      "admissionRejections": 59,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 1.67,
+          "memory": "9.586MiB",
+          "memoryPercent": 1.87
+        },
+        "db": {
+          "cpuPercent": 4.32,
+          "memory": "59.66MiB",
+          "memoryPercent": 11.65
+        },
+        "redis": {
+          "cpuPercent": 2.58,
+          "memory": "13.02MiB",
+          "memoryPercent": 10.17
+        },
+        "upstream": {
+          "cpuPercent": 2.89,
+          "memory": "19.14MiB",
+          "memoryPercent": 14.95
+        },
+        "web": {
+          "cpuPercent": 15.89,
+          "memory": "66.99MiB",
+          "memoryPercent": 13.08
+        },
+        "k6": {
+          "cpuPercent": 2.91,
+          "memory": "16.52MiB",
+          "memoryPercent": 6.45
+        }
+      },
+      "upstream": {
+        "gemini": {
+          "requests": 17,
+          "active": 0,
+          "maximumActive": 4,
+          "statuses": {
+            "200": 17
+          }
+        },
+        "search": {
+          "requests": 34,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 34
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "screenshots",
+      "clients": 20,
+      "requests": 930,
+      "requestRate": 51.698000658283206,
+      "usefulRate": 0.9450172163342091,
+      "usableFraction": 0.01827956989247312,
+      "httpErrorFraction": 0.9806451612903225,
+      "p95Ms": 21.450866299999998,
+      "successfulP95Ms": 5046.326111,
+      "admissionRejections": 912,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 4.54,
+          "memory": "10.98MiB",
+          "memoryPercent": 2.15
+        },
+        "db": {
+          "cpuPercent": 3.18,
+          "memory": "60.19MiB",
+          "memoryPercent": 11.76
+        },
+        "redis": {
+          "cpuPercent": 0.45,
+          "memory": "12.27MiB",
+          "memoryPercent": 9.59
+        },
+        "upstream": {
+          "cpuPercent": 0.5,
+          "memory": "18.72MiB",
+          "memoryPercent": 14.63
+        },
+        "web": {
+          "cpuPercent": 18.65,
+          "memory": "71.2MiB",
+          "memoryPercent": 13.91
+        },
+        "k6": {
+          "cpuPercent": 8.24,
+          "memory": "31.72MiB",
+          "memoryPercent": 12.39
+        }
+      },
+      "upstream": {
+        "gemini": {
+          "requests": 18,
+          "active": 0,
+          "maximumActive": 4,
+          "statuses": {
+            "200": 18
+          }
+        },
+        "search": {
+          "requests": 35,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    },
+    {
+      "routing": "onemap",
+      "workload": "screenshots",
+      "clients": 50,
+      "requests": 2657,
+      "requestRate": 147.7028698614581,
+      "usefulRate": 0.9450315346800106,
+      "usableFraction": 0.00639819345126082,
+      "httpErrorFraction": 0.9932254422280767,
+      "p95Ms": 27.327250599999996,
+      "successfulP95Ms": 4541.388974,
+      "admissionRejections": 2639,
+      "sloPassed": false,
+      "resources": {
+        "api": {
+          "cpuPercent": 5.89,
+          "memory": "9.516MiB",
+          "memoryPercent": 1.86
+        },
+        "db": {
+          "cpuPercent": 2.87,
+          "memory": "59.74MiB",
+          "memoryPercent": 11.67
+        },
+        "redis": {
+          "cpuPercent": 2.39,
+          "memory": "12.95MiB",
+          "memoryPercent": 10.11
+        },
+        "upstream": {
+          "cpuPercent": 2.53,
+          "memory": "18.85MiB",
+          "memoryPercent": 14.73
+        },
+        "web": {
+          "cpuPercent": 29.02,
+          "memory": "79.73MiB",
+          "memoryPercent": 15.57
+        },
+        "k6": {
+          "cpuPercent": 16.23,
+          "memory": "63.9MiB",
+          "memoryPercent": 24.96
+        }
+      },
+      "upstream": {
+        "gemini": {
+          "requests": 18,
+          "active": 0,
+          "maximumActive": 4,
+          "statuses": {
+            "200": 18
+          }
+        },
+        "search": {
+          "requests": 35,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "weather": {
+          "requests": 1,
+          "active": 0,
+          "maximumActive": 1,
+          "statuses": {
+            "200": 1
+          }
+        }
+      }
+    }
+  ]
+}

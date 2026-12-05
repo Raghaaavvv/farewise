@@ -1,0 +1,223 @@
+{
+  "recordedAt": "2026-10-21T10:34:25.604788+00:00",
+  "checks": [
+    "Two API replicas share one fresh version; comparisons cause no LTA downloads",
+    "Surviving API serves comparisons through the production frontend and load balancer",
+    "Both APIs retain fresh local traffic through Redis outage",
+    "Collector recovery publishes a new complete version consumed by both APIs",
+    "Both APIs stop applying traffic at original expiry and return explicit OneMap baseline",
+    "Both APIs recover fresh traffic after collector restart"
+  ],
+  "initialReplicas": [
+    {
+      "instanceId": "E76ZSUOMTYHG",
+      "traffic": {
+        "mode": "shared",
+        "status": "fresh",
+        "version": "41aafe83dabf7fe14977f20a3603317504f49f3f0c37ceab764bb22f65179057",
+        "links": 2001,
+        "observedAt": "2026-10-21T10:34:22Z",
+        "fetchedAt": "2026-10-21T10:34:24.022903542Z",
+        "expiresAt": "2026-10-21T10:39:24.022903542Z",
+        "syncHealthy": true
+      }
+    },
+    {
+      "instanceId": "3PN6YPTJP3E2",
+      "traffic": {
+        "mode": "shared",
+        "status": "fresh",
+        "version": "41aafe83dabf7fe14977f20a3603317504f49f3f0c37ceab764bb22f65179057",
+        "links": 2001,
+        "observedAt": "2026-10-21T10:34:22Z",
+        "fetchedAt": "2026-10-21T10:34:24.022903542Z",
+        "expiresAt": "2026-10-21T10:39:24.022903542Z",
+        "syncHealthy": true
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "replicas": 1,
+      "clients": 5,
+      "duration": "15s",
+      "requests": 4378,
+      "usableRate": 1,
+      "usablePerSecond": 291.30262775891066,
+      "p95Ms": 60.02186254999999,
+      "sloPassed": true,
+      "instanceRequests": {
+        "E76ZSUOMTYHG": 4378
+      },
+      "ltaRequestsBefore": 22,
+      "ltaRequestsAfter": 22
+    },
+    {
+      "replicas": 1,
+      "clients": 20,
+      "duration": "15s",
+      "requests": 4511,
+      "usableRate": 1,
+      "usablePerSecond": 299.97675128973316,
+      "p95Ms": 120.686709,
+      "sloPassed": true,
+      "instanceRequests": {
+        "E76ZSUOMTYHG": 4511
+      },
+      "ltaRequestsBefore": 22,
+      "ltaRequestsAfter": 22
+    },
+    {
+      "replicas": 2,
+      "clients": 5,
+      "duration": "15s",
+      "requests": 6867,
+      "usableRate": 1,
+      "usablePerSecond": 455.1452907211285,
+      "p95Ms": 43.34550359999999,
+      "sloPassed": true,
+      "instanceRequests": {
+        "E76ZSUOMTYHG": 3434,
+        "5YFX6AJEM6QY": 3433
+      },
+      "ltaRequestsBefore": 22,
+      "ltaRequestsAfter": 22
+    },
+    {
+      "replicas": 2,
+      "clients": 20,
+      "duration": "15s",
+      "requests": 8487,
+      "usableRate": 1,
+      "usablePerSecond": 552.3595393924995,
+      "p95Ms": 82.80527499999997,
+      "sloPassed": true,
+      "instanceRequests": {
+        "E76ZSUOMTYHG": 4244,
+        "5YFX6AJEM6QY": 4243
+      },
+      "ltaRequestsBefore": 22,
+      "ltaRequestsAfter": 22
+    }
+  ],
+  "recoveredReplicas": [
+    {
+      "instanceId": "E76ZSUOMTYHG",
+      "traffic": {
+        "mode": "shared",
+        "status": "fresh",
+        "version": "12c7d43445bb7842aaee375ecef4e2ca3e3b1fbeefba09fb79ebd2f2871704b8",
+        "links": 2001,
+        "observedAt": "2026-10-21T10:34:43Z",
+        "fetchedAt": "2026-10-21T10:34:44.513854551Z",
+        "expiresAt": "2026-10-21T10:39:44.513854551Z",
+        "syncHealthy": true
+      }
+    },
+    {
+      "instanceId": "G6ECONRQNNWV",
+      "traffic": {
+        "mode": "shared",
+        "status": "fresh",
+        "version": "12c7d43445bb7842aaee375ecef4e2ca3e3b1fbeefba09fb79ebd2f2871704b8",
+        "links": 2001,
+        "observedAt": "2026-10-21T10:34:43Z",
+        "fetchedAt": "2026-10-21T10:34:44.513854551Z",
+        "expiresAt": "2026-10-21T10:39:44.513854551Z",
+        "syncHealthy": true
+      }
+    }
+  ],
+  "environment": {
+    "runId": "1c661126",
+    "recordedAt": "2026-10-21T10:36:18.031878+00:00",
+    "dockerVersion": "29.8.2",
+    "dockerCPUs": 8,
+    "dockerMemoryBytes": 4106604544,
+    "architecture": "aarch64",
+    "sourceCommit": null,
+    "sourceHasUncommittedChanges": null,
+    "images": {
+      "farewise-api:local": "sha256:535d198a796c313d48547e6857131fea31501f762175856a308565b1fa58b77d",
+      "farewise-scaled-web:local": "sha256:811e216ba5ba638b7efeffb2da080d734f015253df2a54531d1924b79cbc440f",
+      "farewise-upstream:local": "sha256:43eee3de43ed8eb5a9c105459ce9683504edb3f7d76cfd3370f5932cfb6aa950",
+      "farewise-collector:local": "sha256:f2c4d0a2570b11a82abe415be1ee37745bff5fb97b6c0af6ef265d4f014e87fe",
+      "haproxy:3.2-alpine@sha256:254e6370f01cd654e0744edf607c67f33777c1b6a9dc0d4b28bcba7171460122": "sha256:254e6370f01cd654e0744edf607c67f33777c1b6a9dc0d4b28bcba7171460122"
+    },
+    "limits": {
+      "apiCPU": 1,
+      "webCPU": 1,
+      "dbCPU": 1,
+      "upstreamCPU": 1,
+      "k6CPU": 2,
+      "apiCPUPerReplica": 1,
+      "collectorCPU": 1,
+      "gatewayCPU": 0.25,
+      "trafficRedisMemoryMiB": 256
+    },
+    "fixtures": {
+      "ltaLinks": 2001,
+      "areaPolygons": 2,
+      "screenshotBytes": 98658
+    },
+    "routingDelayMs": 50,
+    "geminiDelayMs": 800,
+    "slo": {
+      "usableRateMinimum": 0.99,
+      "httpErrorRateMaximum": 0.01,
+      "p95MaximumMs": 2000
+    },
+    "notes": [
+      "Closed-loop clients; 250ms retry delay after screenshot admission rejection.",
+      "No real upstream API or observation data; internal-only Docker network.",
+      "Search embeddings and full-size URA/LTA datasets are excluded from these workload baselines.",
+      "Approximate cached comparisons isolate the fast path; routed tests retain the OneMap limiter."
+    ]
+  },
+  "expiredReplicas": [
+    {
+      "instanceId": "E76ZSUOMTYHG",
+      "traffic": {
+        "mode": "shared",
+        "status": "stale",
+        "version": "12c7d43445bb7842aaee375ecef4e2ca3e3b1fbeefba09fb79ebd2f2871704b8",
+        "links": 2001,
+        "observedAt": "2026-10-21T10:34:43Z",
+        "fetchedAt": "2026-10-21T10:34:44.513854551Z",
+        "expiresAt": "2026-10-21T10:39:44.513854551Z",
+        "syncHealthy": true
+      }
+    },
+    {
+      "instanceId": "5YFX6AJEM6QY",
+      "traffic": {
+        "mode": "shared",
+        "status": "stale",
+        "version": "12c7d43445bb7842aaee375ecef4e2ca3e3b1fbeefba09fb79ebd2f2871704b8",
+        "links": 2001,
+        "observedAt": "2026-10-21T10:34:43Z",
+        "fetchedAt": "2026-10-21T10:34:44.513854551Z",
+        "expiresAt": "2026-10-21T10:39:44.513854551Z",
+        "syncHealthy": true
+      }
+    }
+  ],
+  "finalUpstreamCounters": {
+    "lta": {
+      "requests": 27,
+      "active": 0,
+      "maximumActive": 1,
+      "statuses": {
+        "200": 27
+      }
+    },
+    "route": {
+      "requests": 11,
+      "active": 0,
+      "maximumActive": 1,
+      "statuses": {
+        "200": 11
+      }
+    }
+  }
+}
