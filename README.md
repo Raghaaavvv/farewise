@@ -49,6 +49,7 @@ The quickest path is to compare a trip on **http://localhost:3000**, then click 
 - Evaluate candidate weights offline against a named real provider/product, with a chronological session-based holdout.
 - Bound provider evaluations across simultaneous comparisons, validate API responses at runtime, and emit structured provider logs.
 - Optionally scrape each API replica with Prometheus and view API latency, comparison quality, routing cache outcomes and Go process resources in a provisioned Grafana dashboard.
+- Trace comparison stages and queued imports across API/worker processes in private Tempo/Grafana, with queue-wait, processing, upstream and turnaround measurements.
 - Use a responsive interface on desktop or iPhone.
 - Capture immutable trip/traffic snapshots, enter real provider quotes or paid fares manually, correct observations with revision checks, inspect provider/weekday/time coverage, and export a CSV for research.
 - Start a fare observation from the compared trip in one click, with optional detail fields and a save-time timestamp.
@@ -80,6 +81,7 @@ Prices are deterministic for the same route, vehicle and effective pricing conte
 | **Gemini REST API** | Optional screenshot understanding into validated JSON drafts, with up to four concurrent calls to one configurable model |
 | **FFmpeg / ffprobe** | Bounded local video decoding and candidate-frame selection before selected images are sent for extraction |
 | **Prometheus + Grafana** | Private API/worker metrics, direct replica discovery and provisioned API/import dashboards |
+| **OpenTelemetry + Tempo** | Sampled comparison and API-to-worker import traces via OTLP/HTTP, private trace storage and Viewer-compatible Grafana waterfalls |
 | **NEA rainfall via data.gov.sg** | Historical five-minute station readings matched to reviewed coordinates and quote timestamps |
 | **macOS Keychain + launchd** | Optional automatic OneMap token renewal without saving the account password in the repository |
 | **OneMap REST API** | Token-backed place search and optional Singapore driving-route distance, baseline duration and backend-only encoded route geometry |
@@ -248,7 +250,7 @@ A malformed HTTP 200 produces an actionable invalid-response error. Malformed er
 
 The executable configures `slog` with a JSON handler on stderr. `provider.attempt` records each actual underlying attempt, `provider.lookup` records cache hit/miss/coalescing and total lookup latency, and `provider.result` records normalized results and invalid product counts. Fields include provider ID, duration in milliseconds, outcome, product count, error category and HTTP status when available. Logging dependencies can be injected with `WithProviderLogger` and `WithServiceLogger` for tests.
 
-Logs omit coordinates, route IDs, cache fingerprints, credentials and arbitrary adapter error text or response bodies. Failure categories distinguish cancellation, deadlines, capacity rejection, HTTP errors and other adapter failures. Optional Prometheus metrics and provisioned Grafana dashboards complement these logs; distributed tracing and alerting remain future work.
+Logs omit coordinates, route IDs, cache fingerprints, credentials and arbitrary adapter error text or response bodies. Failure categories distinguish cancellation, deadlines, capacity rejection, HTTP errors and other adapter failures. Prometheus metrics, OpenTelemetry traces, private Tempo storage and provisioned Grafana dashboards complement these logs. Alerting remains future work.
 
 ## Coordinates and the Haversine calculation
 
@@ -367,7 +369,7 @@ TypeScript checking and a production build are static/build checks. Domain helpe
 
 ## API observability
 
-The optional [observability guide](docs/observability.md) adds a separate internal metrics endpoint to each API process, direct replica discovery in Prometheus and a read-only Grafana dashboard. Direct process startup leaves instrumentation disabled unless `FAREWISE_METRICS_ADDR` is configured. The configured Docker API keeps its internal listener enabled across recreations, with no metrics host port; add `--monitoring` to start the viewers on the same application network. Private request inputs never become metric labels. This first phase covers HTTP timings/statuses, primary comparison quality, route-cache caller outcomes and process resources; detailed upstream timings, traffic freshness metrics, alerts and tracing remain follow-up work.
+The optional [observability guide](docs/observability.md) describes separate internal metrics endpoints, direct replica discovery in Prometheus and read-only Grafana dashboards. Direct process startup leaves API metrics disabled unless `FAREWISE_METRICS_ADDR` is configured; tracing is enabled separately by `FAREWISE_TRACING_ENDPOINT`. The configured Docker API keeps its internal metrics listener enabled across recreations, with no metrics host port; add `--monitoring` to start the viewers and private Tempo on the application network. Coverage includes HTTP timings/statuses, primary comparison quality, route-cache outcomes, process resources and comparison/import stage timings. Traffic freshness metrics and alerts remain follow-up work.
 
 ```bash
 # Reproducible two-replica check with isolated synthetic services/data:
@@ -384,13 +386,34 @@ bash scripts/scale.sh up 2 --monitoring
 
 The synthetic check exercises complete/partial results, validation errors, a routing failure, cache reuse and shared lookups. It verifies both scrape targets, exact workload counter deltas and all provisioned panel queries. The observability CI job runs that same check. This is functional evidence, not production capacity or fare accuracy evidence.
 
+### Distributed tracing and pipeline timing
+
+With either configured `--monitoring` command above, open **http://localhost:13001/d/farewise-tracing**. Choose **Search traces**, then **Open trace** for a waterfall, or use **Open by trace ID** with the `X-Farewise-Trace` response header. The provisioned search/detail dashboards work with read-only Viewer permissions.
+
+OpenTelemetry spans cover Go API handlers, route-cache lookups, OneMap waits/requests, pricing, simulated provider evaluation and weather/model operations. Imports persist their producer context atomically with the PostgreSQL job, so enqueue, eligible queue wait and worker processing appear in one trace even after the submitting HTTP response has ended. Migration `004_import_tracing.sql` keeps this context internal, preserves it on replay/retry/reclaim, and clears it on discard/expiry.
+
+Prometheus also records operation duration, per-attempt eligible queue wait, admission-to-terminal-checkpoint turnaround and observed attempt outcomes, including unsampled work. Queue wait excludes scheduled backoff and earlier processing; process death cannot emit a final attempt sample. Parent/child durations overlap and percentile values must not be added. Event histogram buckets aggregate across replicas with **sum**; shared database queue gauges still use **max**.
+
+The local monitoring overlay samples all root traces by default; direct processes with an endpoint default to 10%. Children inherit their parent's sampling decision. Set `FAREWISE_TRACING_SAMPLE_RATIO=0.1` before startup for 10% root sampling, or set `FAREWISE_TRACING_ENDPOINT=''` to disable export while retaining metrics. Tempo ports stay private and trace retention is 24 hours, with bounded ingestion/memory/trace size rather than a hard disk-byte cap. Export uses a nonblocking bounded buffer and short timeouts; Tempo outages can lose spans but do not fail comparisons or imports.
+
+Span fields use fixed operation/route patterns and bounded classifications. Coordinates, addresses, notes, media, job/observation IDs, raw errors, URLs and upstream bodies are excluded; Baggage/TraceState and ambient SDK resource metadata are filtered. Browser, Next.js, HAProxy and independent traffic collection have no linked server spans, and public upstreams receive no trace headers.
+
+```bash
+# Isolated two-API/two-worker tracing and failure verification:
+python3 benchmarks/tracing.py demo --build --samples 100
+# Synthetic Grafana: http://localhost:13301/d/farewise-tracing
+python3 benchmarks/tracing.py stop
+```
+
+The [recorded synthetic verification](docs/benchmarks/tracing.md) inspected 13 comparison/import traces, checked cross-process lineage, checkpoint replay, privacy filtering and dashboard queries, and confirmed comparisons continued during a Tempo outage. Matched tracing-off/on trials did not resolve a latency increase above local noise; they do not establish zero overhead or a speed improvement. See [the tracing guide](docs/tracing.md) for setup, span/metric meanings, retention and measurement limits.
+
 ## Current limitations and remaining work
 
 Farewise deliberately remains a **local research prototype**. The comparison experience is complete, but the provider results are deterministic simulations rather than live fares. No provider apps, private endpoints, credentials or booking systems are accessed.
 
 - **Permitted live data:** Production comparison would require documented or partner-approved passenger-fare access for each provider, plus provider-approved caching, account/currency/region scoping and product mapping. The existing provider interface, per-product expiry and range/partial-result contracts are designed to support that work without changing the user-facing model.
 - **Evidence-based estimates:** The versioned weighted baseline is intentionally untrained. It records feature provenance and supports offline chronological evaluation against manually collected observations, but it makes no accuracy or “cheapest ride” claim. A future estimator needs sufficient lawful data, a held-out evaluation and calibrated uncertainty.
-- **Production readiness:** The app is single-user and local-first. Containers, load balancing, API/import metrics and dashboards are implemented. Authentication, authorization, secure public deployment, account-wide external API budgets, alerts and tracing remain follow-up work.
+- **Production readiness:** The app is single-user and local-first. Containers, load balancing, API/import metrics, distributed tracing and dashboards are implemented. Authentication, authorization, secure public deployment, account-wide external API budgets and alerts remain follow-up work.
 
 ### Engineering challenges addressed
 
@@ -402,6 +425,7 @@ Farewise deliberately remains a **local research prototype**. The comparison exp
 | Duplicate work and saves after retries or crashes | Request fingerprints, retained completed results and a unique import-product source constraint protect replay. Processing is at least once: a crash before checkpointing can repeat a model call. |
 | Confusing captured conditions with historical evidence | Immutable snapshots preserve original versions/provenance; recording start plus frame offset defines video observation time. Historical rainfall does not reconstruct historical traffic. |
 | Seeing failures across replicas without exposing private inputs | Separate metrics listeners, direct Prometheus discovery and provisioned Grafana dashboards expose bounded outcomes and worker health without route/job IDs or recognized text in labels. |
+| Following work after the API response ends | Persisted W3C producer context links enqueue, eligible queue wait and independent worker attempts. Bounded, best-effort export keeps trace-store outages outside the user-work success path. |
 | Token renewal leaving containers with an obsolete file | Atomic owner-only token publication and a read-only directory mount allow subsequent renewals to reach running APIs/workers. Existing containers need one recreation to acquire the mount. |
 
 The [route-cache measurements](docs/benchmarks/route-cache.md) and [durable importer verification](docs/benchmarks/durable-imports.md) document synthetic performance and recovery evidence, including their limits.
@@ -464,6 +488,8 @@ This exposes the development frontend to the local network. The Go API can remai
 | `FAREWISE_ADDR` | `127.0.0.1:8080` | Go API listening address |
 | `DATABASE_URL` | unset | Backend-only PostgreSQL connection string. `dev.sh` loads generated `backend/db.env`; unset disables the observation API without affecting comparison |
 | `FAREWISE_METRICS_ADDR` | unset | Optional separate metrics listener; direct development `127.0.0.1:9091`, monitoring overlay uses an unpublished internal port |
+| `FAREWISE_TRACING_ENDPOINT` | unset directly; `http://tempo:4318` in monitoring overlay | Explicit reachable OTLP HTTP(S) origin without credentials/path/query/fragment; empty disables span export |
+| `FAREWISE_TRACING_SAMPLE_RATIO` | `0.1` directly; `1` in monitoring overlay | Root sampling fraction from 0 to 1 when export is enabled; children inherit parent sampling |
 | `FAREWISE_PRICING_CONFIG` | embedded defaults | Optional versioned pricing JSON with rates, basis-point weights, multiplier cap and approximate vicinity definitions; restart/rebuild as documented |
 | `FAREWISE_REDIS_URL` | unset | Optional backend-only Redis URL for shared simulated quote caching; unset keeps the in-memory cache only |
 | `API_BASE_URL` | `http://127.0.0.1:8080` | Next.js server-side API proxy target; set before startup |
@@ -769,6 +795,7 @@ backend/
   internal/videos/            Bounded FFmpeg decoding and candidate-frame selection
   internal/pricing/           Versioned heuristic pricing context and offline evaluation
   internal/observability/     Private API metrics and bounded route/outcome labels
+  internal/telemetry/         OpenTelemetry spans, filtered OTLP export and operation/import timing metrics
   internal/screenshots/       Gemini image extraction, upload bounds, quota/cancellation tests
   internal/weather/           NEA historical station matching and bounded feed cache
   internal/routing/           OneMap geometry, LTA snapshot worker, traffic estimator and tests
@@ -776,7 +803,7 @@ backend/
 compose.redis.yaml            Optional disposable Redis service
 compose.app.yaml              Container application and independent import workers
 compose.scale.yaml            HAProxy, API replicas and standalone traffic collector
-compose.monitoring.yaml       Private Prometheus discovery and Grafana dashboards
+compose.monitoring.yaml       Private Prometheus discovery, Tempo storage and Grafana dashboards
 compose.onemap.yaml           Read-only renewed-token directory overlay
 monitoring/                   Provisioned scrape configuration and dashboards
 frontend/
@@ -815,7 +842,7 @@ Go files use `gofmt`; frontend files use Prettier. The applied observation SQL m
 - [ ] Validate a separate, calibrated estimator against a lawful, held-out observation dataset and report uncertainty honestly.
 - [ ] Add repeatable end-to-end browser coverage for the highest-value compare, location and observation workflows.
 - [ ] Add authentication, authorization and secure public deployment before any public exposure.
-- [ ] Extend existing metrics/dashboards with actionable alerts, tracing and upstream timing/freshness signals.
+- [ ] Extend existing metrics, tracing and dashboards with actionable alerts and traffic freshness signals.
 - [ ] Evaluate longer mixed-route and expiry-crossing workloads; coordinate account-wide upstream budgets before increasing live integration load.
 
 Farewise is a personal learning project and is not affiliated with Grab, Gojek, CDG Zig or Ryde. The repository contains a prototype, not a production ride-booking service.

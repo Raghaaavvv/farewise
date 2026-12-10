@@ -1,6 +1,6 @@
 # Farewise API observability
 
-This first phase adds API request metrics, comparison quality, route-cache caller outcomes, Go process measurements, Prometheus and a provisioned Grafana dashboard. Fares remain simulated. Existing structured logs and traffic diagnostics remain available. Alert rules, notifications, distributed tracing, browser/proxy latency, detailed upstream timings, collector freshness metrics and database/screenshot-specific metrics are follow-up work.
+The initial metrics phase added API request metrics, comparison quality, route-cache caller outcomes, Go process measurements, Prometheus and a provisioned Grafana dashboard. The current monitoring overlay also includes import-worker metrics, OpenTelemetry/Tempo traces and comparison/import stage timings; see [the tracing guide](tracing.md). Fares remain simulated. Alert rules, notifications, browser/proxy spans, collector freshness metrics and detailed database timings remain follow-up work.
 
 ## Open the isolated demonstration
 
@@ -102,3 +102,7 @@ python3 benchmarks/observability.py demo --build
 CI runs the same isolated monitoring demonstration and stops only its own project afterward. The Prometheus configuration is also checked with `promtool`; Grafana provisions its data source/dashboard from read-only files. Images are pinned by version and digest. The Prometheus Go client is pinned to a Go-1.25-compatible release so the existing container toolchain remains supported.
 
 References: [Prometheus Go client](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus/promhttp), [Prometheus DNS discovery](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#dns_sd_config), [Grafana file provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/).
+
+## Distributed tracing and operation timings
+
+The monitoring overlay now includes private Tempo and Grafana trace exploration. Comparisons and asynchronous imports have correlated operational spans; operation/queue/turnaround histograms remain independent of trace sampling. See [tracing setup, privacy and metric semantics](tracing.md) and [measured synthetic results](benchmarks/tracing.md).
